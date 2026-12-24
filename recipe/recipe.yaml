@@ -43,7 +43,9 @@ tests:
       imports:
         - zarr
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - files:
       source:
         - tests
@@ -54,7 +56,8 @@ tests:
         - python ${{ python_min }}.*
         - pytest
         - pytest-asyncio
-        - hypothesis
+        # 6.177.1-6.177.5 reject draw(..., label=...): HypothesisWorks/hypothesis#5060
+        - hypothesis <6.177.1|>=6.178.0
         - botocore
         - fsspec
         - requests

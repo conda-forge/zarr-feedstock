@@ -3,8 +3,8 @@ schema_version: 1
 context:
   python_min: '3.12'
   name: zarr
-  version: 3.4.2
-  sha256: 645d64f292f457120fc0ca18dbe38f665b4c21aaea38a2a88b5eead8f06f3d28
+  version: "3.5.0"
+  sha256: 253a8f901a9447c48a33108bdd82159c33b5ec0fba398f1e693f387653076477
 
 package:
   name: zarr
@@ -27,9 +27,9 @@ requirements:
     - hatch-vcs
   run:
     - python >=${{ python_min }}
-    - packaging >=22.0
+    - packaging >=24.0
     - numpy >=2
-    - numcodecs >=0.16.6,!=0.17.0
+    - numcodecs >=0.18.0
     - typing_extensions >=4.14
     - donfig >=0.8
     - google-crc32c >=1.5
@@ -43,7 +43,9 @@ tests:
       imports:
         - zarr
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - files:
       source:
         - tests
@@ -54,7 +56,8 @@ tests:
         - python ${{ python_min }}.*
         - pytest
         - pytest-asyncio
-        - hypothesis
+        # 6.177.1-6.177.5 reject draw(..., label=...): HypothesisWorks/hypothesis#5060
+        - hypothesis <6.177.1|>=6.178.0
         - botocore
         - fsspec
         - requests
